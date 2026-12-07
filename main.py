@@ -35,6 +35,12 @@ def main() -> int:
     if not TEXT.strip():
         print("entry is only whitespace", file=sys.stderr)
         return 1
+    # Read-back validation (added on re-check): the entry is exactly
+    # 620 characters and the Christmas Day call itself survived intact.
+    if len(TEXT) != 620 or "Christmas Day call: $51,200" not in TEXT:
+        print("entry text does not match the verified 620-char call",
+              file=sys.stderr)
+        return 1
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "entry.txt"
     out.write_bytes(data)
